@@ -1,0 +1,63 @@
+LICENCIA FREEWARE DE SIGILO (CÓDIGO CERRADO)
+Copyright (c) 2026 Eduardo Armas (ApostolWario). Todos los derechos reservados.
+
+1. OBJETO Y NATURALEZA DEL SOFTWARE
+Sigilo («el Software»), compuesto por las aplicaciones Android «Sigilo Servidor»
+(com.ea.sigilo.servidor) y «Sigilo Cliente» (com.ea.sigilo), así como su
+documentación y página web oficial, es software propietario de código cerrado
+distribuido de forma gratuita (freeware). El código fuente no se hace público ni
+se concede derecho alguno sobre él.
+
+2. CONCESIÓN DE LICENCIA GRATUITA
+Se concede al usuario una licencia gratuita, personal, no exclusiva,
+intransferible y revocable para descargar, instalar y utilizar los paquetes APK
+oficiales de Sigilo tal como se publican en los canales oficiales del autor
+(https://github.com/ApostolWario/Sigilo-Releases y
+https://apostolwario.github.io/Sigilo-Releases/).
+
+3. RESTRICCIONES
+Salvo autorización expresa y por escrito del titular de los derechos, queda
+prohibido:
+  a) Descompilar, desensamblar, aplicar ingeniería inversa o intentar obtener el
+     código fuente del Software, salvo en la medida estrictamente permitida por
+     la legislación aplicable.
+  b) Modificar, parchear, reempaquetar, refirmar o crear obras derivadas a partir
+     de los archivos APK oficiales o de cualquier parte del Software.
+  c) Vender, alquilar, sublicenciar, cobrar por el acceso o explotar
+     comercialmente el Software o su distribución.
+  d) Redistribuir copias modificadas del Software o distribuir los APK haciéndose
+     pasar por el autor oficial. Para compartir Sigilo, enlaza siempre a la web
+     o a las releases oficiales.
+  e) Eliminar o alterar avisos de derechos de autor, firmas digitales o marcas
+     identificativas del Software.
+
+4. USO LEGÍTIMO Y CONSENTIMIENTO
+Sigilo incluye funciones de exploración remota de archivos, registro de
+notificaciones y localización. El usuario se compromete a utilizar el Software
+exclusivamente en dispositivos de su propiedad o con el consentimiento explícito
+e informado de las personas que los utilicen, respetando en todo momento la
+legislación vigente en materia de privacidad y protección de datos.
+
+5. PROPIEDAD INTELECTUAL
+Todos los derechos de propiedad intelectual e industrial sobre el Software, su
+código fuente, su diseño, sus logotipos y su documentación pertenecen
+exclusivamente a Eduardo Armas (ApostolWario). Esta licencia no transfiere
+titularidad alguna al usuario.
+
+6. EXCLUSIÓN DE GARANTÍAS Y LIMITACIÓN DE RESPONSABILIDAD
+EL SOFTWARE SE PROPORCIONA «TAL CUAL» («AS IS»), SIN GARANTÍA DE NINGÚN TIPO,
+EXPRESA O IMPLÍCITA, INCLUYENDO, SIN CARÁCTER LIMITATIVO, LAS GARANTÍAS DE
+COMERCIABILIDAD, IDONEIDAD PARA UN PROPÓSITO PARTICULAR O NO INFRACCIÓN. EN
+NINGÚN CASO EL AUTOR SERÁ RESPONSABLE DE DAÑOS DIRECTOS, INDIRECTOS,
+INCIDENTALES, ESPECIALES O CONSECUENTES DERIVADOS DEL USO O DE LA IMPOSIBILIDAD
+DE USO DEL SOFTWARE, NI DEL USO INDEBIDO POR PARTE DEL USUARIO.
+
+7. COMPONENTES DE TERCEROS
+Los APK oficiales de Sigilo incorporan bibliotecas de terceros bajo sus propias
+licencias de código abierto, que permanecen plenamente vigentes respecto a dichos
+componentes:
+  - Tailscale (tsnet) — Licencia BSD-3-Clause (https://github.com/tailscale/tailscale)
+  - ZXing Core — Licencia Apache 2.0 (https://github.com/zxing/zxing)
+
+El uso de estos componentes no convierte a Sigilo en software de código abierto
+ni otorga derechos sobre el código propio de Sigilo.
