@@ -605,6 +605,11 @@ h1, h2, h3 {
   color: var(--verde-menta);
   letter-spacing: .04em;
 }
+.entrega__repo {
+  margin-top: 22px;
+  padding: 10px 18px;
+  font-size: 14px;
+}
 .entrega__opciones { display: grid; gap: 12px; }
 .opcion {
   display: flex;
@@ -709,10 +714,32 @@ h1, h2, h3 {
 .pie__enlaces { display: flex; flex-wrap: wrap; gap: 22px; }
 .pie__enlaces a { color: var(--gris); }
 .pie__enlaces a:hover { color: var(--verde); }
-.pie__legal {
+.pie__base {
   margin-top: 26px;
   padding-top: 22px;
   border-top: 1px solid var(--linea);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+.pie__autoria {
+  margin: 0;
+  font-size: .92rem;
+  font-weight: 500;
+  color: var(--tinta);
+}
+.pie__autoria a {
+  color: var(--verde);
+  font-weight: 600;
+}
+.pie__boton {
+  padding: 9px 16px;
+  font-size: 14px;
+}
+.pie__legal {
+  margin-top: 18px;
   font-size: .82rem;
   color: var(--gris-suave);
   max-width: 68ch;
