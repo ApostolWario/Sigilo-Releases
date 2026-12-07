@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual · Sigilo v1.1.0: Asistente Tailscale, OAuth y vinculación</title>
+<meta name="description" content="Manual paso a paso de Sigilo v1.1.0: asistente automático de Tailscale en 3 pasos, respaldo manual de tag/ACL/OAuth, generación de QR o enlace de 1 uso y vinculación del Cliente.">
+<meta name="theme-color" content="#1d5c46">
+<meta property="og:title" content="Manual de Sigilo v1.1.0 · Asistente Tailscale y vinculación">
+<meta property="og:description" content="Del asistente automático de Tailscale al primer archivo descargado, paso a paso.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="barra" id="barra">
+  <div class="ancho barra__fila">
+    <a class="marca" href="index.html">
+      <span class="marca__sello" aria-hidden="true">
+        <img src="img/icono-64.png" width="32" height="32" alt="">
+      </span>
+      Sigilo
+    </a>
+    <button class="desplegar" id="desplegar" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="#asistente">Asistente</a>
+      <a href="#manual">Manual ACL/OAuth</a>
+      <a href="#vinculacion">Vinculación</a>
+      <a href="#problemas">Problemas</a>
+    </nav>
+    <a class="boton boton--principal" href="index.html#descargar">Descargar</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <div class="ancho man__portada">
+    <p class="antetitulo">Manual de puesta en marcha · v1.1.0</p>
+    <h1>Del asistente de Tailscale al primer archivo en el Cliente</h1>
+    <p class="entradilla">Sigilo puede funcionar solo en tu red Wi-Fi, pero para llegar al teléfono desde cualquier sitio usa tu propia tailnet. Desde la versión 1.1.0, <strong>Sigilo Servidor</strong> incluye un asistente automático en tres pasos que configura el tag, el ACL y el OAuth Client por ti. Se hace una vez; después solo generas un QR o enlace de un uso cada vez que quieras añadir un Cliente.</p>
+    <ul class="fichas">
+      <li>~5 min con el asistente</li>
+      <li>Servidor + Cliente</li>
+      <li>Android 7.0 o superior</li>
+      <li>Cuenta Tailscale gratis</li>
+    </ul>
+  </div>
+
+  <div class="ancho man">
+
+    <!-- Índice -->
+    <aside class="man__indice" aria-label="Índice del manual">
+      <p>Contenido</p>
+      <ol>
+        <li><a href="#antes">Qué vas a montar</a></li>
+        <li><a href="#asistente">Asistente automático (recomendado)</a></li>
+        <li><a href="#manual">Respaldo manual: tag y ACL</a></li>
+        <li><a href="#oauth">Respaldo manual: OAuth Client</a></li>
+        <li><a href="#vinculacion">Generar el QR y enlace</a></li>
+        <li><a href="#cliente">Vincular el Cliente</a></li>
+        <li><a href="#local">Sin Tailscale: Wi-Fi local</a></li>
+        <li><a href="#comprobar">Comprobaciones</a></li>
+        <li><a href="#problemas">Problemas frecuentes</a></li>
+        <li><a href="#glosario">Glosario</a></li>
+      </ol>
+    </aside>
+
+    <article class="man__texto">
+
+      <!-- 1 -->
+      <section id="antes">
+        <h2><span class="man__num">01</span>Qué vas a montar</h2>
+        <p>Sigilo son dos APK independientes: <strong>Sigilo Servidor</strong> (el teléfono que guarda y controla) y <strong>Sigilo Cliente</strong> (el que se conecta desde fuera). El Servidor necesita una identidad dentro de tu tailnet —la red privada de Tailscale— y permiso para crear credenciales efímeras de un solo uso para cada Cliente que se vincule.</p>
+        <p>Para eso hacen falta tres piezas en tu cuenta de Tailscale:</p>
+        <ul class="lista">
+          <li><strong>Un tag</strong> (<code>tag:sigilo</code> por defecto): identifica a los dispositivos de Sigilo, evita que sus claves caduquen y acota sus permisos.</li>
+          <li><strong>Reglas ACL</strong> (<code>tagOwners</code> y <code>grants</code>): declaran el tag y permiten que el Cliente y el Servidor se comuniquen dentro de tu tailnet.</li>
+          <li><strong>Un OAuth Client</strong> sin caducidad con los permisos <code>devices:core</code> (Write) y <code>auth_keys</code> (Write) asignados a ese tag.</li>
+        </ul>
+        <div class="truco">
+          <p>No hace falta montar nada de esto a mano: en <strong>Sigilo Servidor</strong> (pestaña <strong>Conexión</strong> → <strong>Tailscale</strong>) tienes el <strong>Asistente automático</strong> que lo hace por ti en tres pasos. Las secciones 03 y 04 quedan como referencia por si prefieres configurarlo manualmente desde la consola web de Tailscale.</p>
+        </div>
+        <p class="suave">Si los dos teléfonos van a estar siempre en la misma Wi-Fi, puedes saltarte Tailscale por completo y usar el <a href="#local">modo Wi-Fi local</a>.</p>
+      </section>
+
+      <!-- 2 -->
+      <section id="asistente">
+        <h2><span class="man__num">02</span>Asistente automático en el Servidor</h2>
+        <p>Es el camino recomendado en la versión 1.1.0. Abre <strong>Sigilo Servidor</strong>, ve a la pestaña <strong>Conexión</strong>, selecciona el modo <strong>Tailscale</strong> y pulsa el botón del asistente.</p>
+        <div class="pasos">
+          <div class="paso">
+            <h4>Paso 1 · Tag y política ACL</h4>
+            <p>Elige el nombre visible del Servidor en tu tailnet y el tag (por defecto <code>tag:sigilo</code>). Pulsa el acceso a la consola de Tailscale para crear un <em>API access token</em> temporal (<code>tskey-api-…</code>), pégalo en el asistente y pulsa <strong>Aplicar ACL automáticamente</strong>. Sigilo lee tu política actual y fusiona <code>tagOwners</code> y <code>grants</code> sin borrar tus reglas previas.</p>
+          </div>
+          <div class="paso">
+            <h4>Paso 2 · OAuth Client sin caducidad</h4>
+            <p>Con ese mismo token temporal en memoria, pulsa para crear el OAuth Client automáticamente con los scopes <code>devices:core</code> y <code>auth_keys</code> sobre tu tag. En cuanto se guarda el OAuth Client cifrado en el Android Keystore, el token temporal <code>tskey-api-…</code> se borra de la memoria (no se guarda nunca en disco).</p>
+          </div>
+          <div class="paso">
+            <h4>Paso 3 · Verificación y conexión</h4>
+            <p>El Servidor verifica las credenciales contra la API de Tailscale, arranca su nodo integrado y queda en verde (<strong>Conectado ✓</strong>) con su IP <code>100.x.y.z</code>. Ya puedes generar códigos QR y enlaces de un solo uso.</p>
+          </div>
+        </div>
+        <div class="nota">
+          <p>Si tu organización restringe la edición de ACL o la creación de OAuth Clients por API, el propio asistente ofrece un botón de respaldo manual en cada paso para copiar el fragmento JSON o pegar un Client ID y Client Secret creados a mano.</p>
+        </div>
+        <p class="suave">Una vez conectado, puedes revocar o borrar el <code>tskey-api-…</code> temporal desde la consola de Tailscale: Sigilo ya trabaja solo con el OAuth Client cifrado en el Keystore.</p>
+      </section>
+
+      <!-- 3 -->
+      <section id="manual">
+        <h2><span class="man__num">03</span>Respaldo manual: registrar el tag y el ACL</h2>
+        <p>Si prefieres configurar Tailscale a mano en lugar de usar el paso 1 automático del asistente, declara el tag y los permisos en la consola web:</p>
+
+        <h3>3.1 · Declarar el tag en Access Controls</h3>
+        <div class="pasos">
+          <div class="paso">
+            <h4>Abre Access Controls</h4>
+            <p>Entra en la consola de Tailscale con la cuenta dueña de la tailnet y ve a <strong>Access Controls</strong>, pestaña <strong>JSON</strong>.</p>
+          </div>
+          <div class="paso">
+            <h4>Añade el bloque <code>tagOwners</code></h4>
+            <p>Busca la clave <code>"tagOwners"</code> dentro del objeto raíz (si no existe, créala) y declara quién puede asignar el tag:</p>
+            <div class="codigo">
+              <div class="codigo__barra">
+                <span class="codigo__titulo">ACL · tagOwners</span>
+                <button type="button">Copiar</button>
+              </div>
+<pre><code>"tagOwners": {
+  "tag:sigilo": ["autogroup:admin"]
+}</code></pre>
+            </div>
+          </div>
+          <div class="paso">
+            <h4>Permite el tráfico entre el Servidor y los Clientes</h4>
+            <p>Añade una regla en <code>"grants"</code> que permita a los miembros y nodos con el tag comunicarse entre sí, y pulsa <strong>Save</strong>:</p>
+            <div class="codigo">
+              <div class="codigo__barra">
+                <span class="codigo__titulo">ACL · grants</span>
+                <button type="button">Copiar</button>
+              </div>
+<pre><code>"grants": [
+  {
+    "src": ["autogroup:member", "tag:sigilo"],
+    "dst": ["tag:sigilo"],
+    "ip":  ["*"]
+  }
+]</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="ojo">
+          <p>No hace falta abrir puertos en el router ni tocar la red de casa: el Cliente abre un túnel saliente hacia el puerto TCP del Servidor (<code>45920</code> por defecto) a través de la tailnet.</p>
+        </div>
+      </section>
+
+      <!-- 4 -->
+      <section id="oauth">
+        <h2><span class="man__num">04</span>Respaldo manual: crear el OAuth Client</h2>
+        <p>Solo si no usaste la creación automática del paso 2 en el asistente, puedes crear el OAuth Client a mano en la consola web y pegarlo en la opción manual del asistente:</p>
+        <div class="pasos">
+          <div class="paso">
+            <h4>Ve a Settings → OAuth clients</h4>
+            <p>En la consola de Tailscale: <strong>Settings</strong> → <strong>OAuth clients</strong> → <strong>Generate OAuth client</strong>.</p>
+          </div>
+          <div class="paso">
+            <h4>Marca los dos permisos y asigna el tag</h4>
+            <p>En <strong>Scopes</strong> marca ambos en <strong>Write</strong> y asigna <code>tag:sigilo</code> en <strong>Tags</strong>:</p>
+            <ul class="lista">
+              <li><code>devices:core</code> — leer y administrar dispositivos de la tailnet (listar y eliminar al revocar).</li>
+              <li><code>auth_keys</code> — generar claves efímeras de un solo uso para cada Cliente nuevo.</li>
+            </ul>
+          </div>
+          <div class="paso">
+            <h4>Copia el Client ID y el Client Secret</h4>
+            <p>El <em>client secret</em> se muestra una sola vez junto al <em>client ID</em> (empieza por <code>tskey-client-</code>). Pégalos en la opción manual del asistente en Sigilo Servidor para guardarlos cifrados y conectar.</p>
+          </div>
+        </div>
+        <div class="ojo">
+          <p>Un <em>API access token</em> normal (<code>tskey-api-…</code>) caduca y no sirve para dejar el Servidor funcionando de forma desatendida: por eso el asistente lo usa solo unos segundos para configurar el ACL y crear el OAuth Client, y después lo descarta.</p>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section id="vinculacion">
+        <h2><span class="man__num">05</span>Generar el QR y el enlace</h2>
+        <p>Esto es lo que harás cada vez que quieras añadir un Cliente nuevo. El botón de vinculación del Servidor solo se habilita cuando hay una conexión activa (Tailscale conectado con IP <code>100.x.y.z</code> o Wi-Fi local con IP válida).</p>
+        <div class="pasos">
+          <div class="paso">
+            <h4>Pulsa «Generar QR y enlace (15 min · 1 uso)»</h4>
+            <p>En la pestaña <strong>Conexión</strong> del Servidor, el botón abre un diálogo emergente con el código QR, el contador de vigencia y las acciones rápidas: <strong>Copiar enlace</strong> y <strong>Compartir QR y enlace</strong>.</p>
+          </div>
+          <div class="paso">
+            <h4>Elige cómo pasarlo al Cliente</h4>
+            <p><strong>Escanear</strong>: el Cliente abre la cámara y lee el QR directamente de la pantalla. <strong>Compartir</strong>: envía la imagen PNG del QR junto al enlace de un solo uso. <strong>Copiar enlace</strong>: copia solo el texto para pegarlo en el otro teléfono.</p>
+          </div>
+          <div class="paso">
+            <h4>Caduca a los 15 minutos o al primer uso</h4>
+            <p>Tanto el código interno de 6 dígitos como la clave efímera de Tailscale caducan en <strong>15 minutos</strong> y se invalidan en cuanto se usan una vez (o tras 5 intentos fallidos). Si expira, genera uno nuevo.</p>
+          </div>
+        </div>
+        <p>El enlace incluye todo lo necesario para que no tengas que escribir IPs ni claves a mano en el Cliente:</p>
+        <div class="codigo">
+          <div class="codigo__barra">
+            <span class="codigo__titulo">Anatomía del enlace</span>
+            <button type="button">Copiar</button>
+          </div>
+<pre><code>sigilo://pair
+  ?ts=100.x.y.z      <span class="c-com">IP del Servidor en la tailnet</span>
+  &amp;p=45920           <span class="c-com">puerto TCP del Servidor</span>
+  &amp;c=123456          <span class="c-com">código de 6 dígitos, 1 uso</span>
+  &amp;ak=tskey-auth-…   <span class="c-com">clave efímera de 1 uso para el Cliente</span>
+  &amp;host=192.168.1.20 <span class="c-com">opcional: IP local para la misma Wi-Fi</span>
+  &amp;n=Mi%20casa       <span class="c-com">opcional: nombre visible</span></code></pre>
+        </div>
+        <div class="ojo">
+          <p>El enlace es una llave temporal de un solo uso. Compártelo únicamente por un canal privado y nunca en grupos o chats públicos.</p>
+        </div>
+      </section>
+
+      <!-- 6 -->
+      <section id="cliente">
+        <h2><span class="man__num">06</span>Vincular el Cliente</h2>
+        <p>En el otro teléfono, con <strong>Sigilo Cliente</strong> abierto en la pestaña <strong>Conexión</strong>, no hace falta iniciar sesión en Tailscale ni introducir IPs a mano. Tienes dos vías directas:</p>
+        <div class="pasos">
+          <div class="paso">
+            <h4>Escanear QR del Servidor</h4>
+            <p>Pulsa <strong>Escanear QR del Servidor</strong> (la primera vez Android pedirá permiso de cámara). El Cliente lee el QR, se autentica automáticamente en tu tailnet con la clave de un uso y establece el túnel cifrado con el Servidor en un solo paso.</p>
+          </div>
+          <div class="paso">
+            <h4>O pegar el enlace (1 uso)</h4>
+            <p>Si compartiste el enlace como texto o token compacto (<code>SIGILO1-…</code>), cópialo y pulsa <strong>Pegar enlace (1 uso)</strong> en el Cliente (o abre el enlace <code>sigilo://pair</code> directamente). Hace exactamente lo mismo que escanear el QR.</p>
+          </div>
+          <div class="paso">
+            <h4>Confirma en el Servidor</h4>
+            <p>El Cliente aparece al instante en la pestaña <strong>Clientes</strong> del Servidor en verde. Desde su panel puedes abrir el explorador de archivos, gestionar carpetas sincronizadas, consultar el mapa en vivo, ver el registro de notificaciones, elegir si ve sus directorios locales o revocarlo.</p>
+          </div>
+        </div>
+        <div class="truco">
+          <p>Cada Cliente vinculado tiene su propia credencial y su propio túnel persistente. Revocar un Cliente desde el Servidor corta su conexión al momento y puede retirar también su nodo de tu tailnet sin afectar a los demás.</p>
+        </div>
+      </section>
+
+      <!-- 7 -->
+      <section id="local">
+        <h2><span class="man__num">07</span>Sin Tailscale: modo Wi-Fi local</h2>
+        <p>Si los dos teléfonos están siempre en la misma red Wi-Fi, no necesitas cuenta de Tailscale ni el asistente. Selecciona <strong>Wi-Fi local</strong> en la pestaña <strong>Conexión</strong> de las dos apps:</p>
+        <ul class="lista">
+          <li>En el Servidor se ocultan automáticamente todos los controles y opciones de Tailscale.</li>
+          <li>El Servidor escucha en su puerto TCP (<code>45920</code>) y se anuncia en la red local.</li>
+          <li>Pulsa <strong>Generar QR y enlace (15 min · 1 uso)</strong> en el Servidor y escanéalo o pégalo en el Cliente: el tráfico circula solo dentro de tu Wi-Fi, sin salir a internet.</li>
+        </ul>
+        <p class="suave">Si más adelante quieres conectarte fuera de casa, cambia ambos teléfonos a modo Tailscale y completa el asistente una sola vez.</p>
+      </section>
+
+      <!-- 8 -->
+      <section id="comprobar">
+        <h2><span class="man__num">08</span>Lista de comprobación</h2>
+        <p>Antes de dar la puesta en marcha por buena, repasa esto:</p>
+        <ul class="comprobar">
+          <li>El Servidor muestra «Conectado ✓» y una IP <code>100.x.y.z</code> (o una IP Wi-Fi local si usas modo local).</li>
+          <li>El botón «Generar QR y enlace (15 min · 1 uso)» está habilitado y abre el diálogo con el QR.</li>
+          <li>El QR o enlace se generó hace menos de 15 minutos y no se ha usado todavía.</li>
+          <li>En la pestaña <strong>Clientes</strong> del Servidor aparece el Cliente en verde y se abre su explorador remoto.</li>
+          <li>En <strong>Ajustes</strong> del Servidor tienes configurada tu carpeta de recepción y una copia cifrada <code>.sigilobak</code> guardada con su contraseña aparte.</li>
+        </ul>
+      </section>
+
+      <!-- 9 -->
+      <section id="problemas">
+        <h2><span class="man__num">09</span>Problemas frecuentes</h2>
+        <div class="tabla-envoltura">
+          <table class="tabla">
+            <thead>
+              <tr><th>Lo que ves</th><th>Por qué es y qué hacer</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>El botón «Aplicar ACL automáticamente» está deshabilitado</td>
+                <td>Solo se activa cuando pegas un API access token válido de Tailscale que empiece por <code>tskey-api-</code> en el paso 1 del asistente.</td>
+              </tr>
+              <tr>
+                <td>«Permisos insuficientes en Tailscale OAuth (HTTP 403)»</td>
+                <td>Al OAuth Client le falta <code>devices:core</code> o <code>auth_keys</code> en Write, o no tiene asignado el tag <code>tag:sigilo</code>. Revisa Settings → OAuth clients o vuelve a lanzar el asistente.</td>
+              </tr>
+              <tr>
+                <td>«Credenciales de Tailscale inválidas o revocadas (HTTP 401)»</td>
+                <td>El Client Secret se revocó o está mal copiado. Borra las credenciales guardadas en el Servidor y vuelve a pasar el asistente.</td>
+              </tr>
+              <tr>
+                <td>El botón «Generar QR y enlace» aparece desactivado</td>
+                <td>El Servidor todavía no tiene conexión activa (ni Tailscale en estado «Conectado ✓» ni IP Wi-Fi local). Conecta primero la red elegida.</td>
+              </tr>
+              <tr>
+                <td>El Cliente dice que el enlace ha caducado</td>
+                <td>Pasaron más de 15 minutos o ya se consumió una vez. Genera un QR o enlace nuevo en el Servidor.</td>
+              </tr>
+              <tr>
+                <td>Vincula pero el túnel no levanta</td>
+                <td>Comprueba que el ACL incluye el <code>grant</code> entre <code>autogroup:member</code> / <code>tag:sigilo</code> y <code>tag:sigilo</code>, y que el Servidor sigue escuchando en su puerto TCP.</td>
+              </tr>
+              <tr>
+                <td>Quiero cortar el acceso de un Cliente</td>
+                <td>Revócalo desde la pestaña <strong>Clientes</strong> del Servidor. Sigilo borra su credencial y puede eliminar también el dispositivo de tu tailnet.</td>
+              </tr>
+              <tr>
+                <td>Has perdido el teléfono Servidor</td>
+                <td>Restaura la copia cifrada <code>.sigilobak</code> en otro Android desde <strong>Ajustes</strong> y revisa tus nodos en Admin → Machines de Tailscale.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 10 -->
+      <section id="glosario">
+        <h2><span class="man__num">10</span>Glosario</h2>
+        <dl class="glosario">
+          <div>
+            <dt>tailnet</dt>
+            <dd>Tu red privada de Tailscale. Los dispositivos que entran en ella se comunican cifrados de extremo a extremo sin abrir puertos en el router.</dd>
+          </div>
+          <div>
+            <dt>tag</dt>
+            <dd>Etiqueta que agrupa dispositivos de Sigilo y evita la caducidad de sus claves. Por defecto, <code>tag:sigilo</code>.</dd>
+          </div>
+          <div>
+            <dt>tagOwners</dt>
+            <dd>Sección de la política ACL donde se declara qué tag existe y quién puede asignarlo.</dd>
+          </div>
+          <div>
+            <dt>OAuth Client</dt>
+            <dd>Credencial sin caducidad con permisos acotados (<code>devices:core</code> y <code>auth_keys</code>) que el Servidor guarda cifrada en el Android Keystore para generar claves efímeras de los Clientes.</dd>
+          </div>
+          <div>
+            <dt>API access token (tskey-api-…)</dt>
+            <dd>Token temporal de Tailscale que el asistente del Servidor usa solo en memoria para aplicar el ACL y crear el OAuth Client automáticamente; se descarta al instante.</dd>
+          </div>
+          <div>
+            <dt>auth key efímera</dt>
+            <dd>Credencial de un solo uso (<code>tskey-auth-…</code>) incrustada dentro del QR o enlace de despliegue para que el Cliente entre en tu tailnet automáticamente.</dd>
+          </div>
+          <div>
+            <dt>ACL / Access Controls</dt>
+            <dd>Política JSON de Tailscale que define los <code>tagOwners</code> y qué nodos pueden hablar entre sí.</dd>
+          </div>
+          <div>
+            <dt>IP 100.x.y.z</dt>
+            <dd>Dirección privada que Tailscale asigna a cada dispositivo dentro de la tailnet.</dd>
+          </div>
+          <div>
+            <dt>vinculación (15 min · 1 uso)</dt>
+            <dd>Autorización de un Cliente concreto mediante el QR o enlace generado por el Servidor; incorpora un código interno de 6 dígitos que se invalida al primer uso o tras 5 fallos.</dd>
+          </div>
+          <div>
+            <dt>.sigilobak</dt>
+            <dd>Copia cifrada (PBKDF2 120.000 + AES-256-GCM) del Servidor: identidad, OAuth Client, estado Tailscale y Clientes vinculados.</dd>
+          </div>
+        </dl>
+      </section>
+
+    </article>
+  </div>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie__fila">
+      <a class="marca" href="index.html">
+        <span class="marca__sello" aria-hidden="true">
+          <img src="img/icono-64.png" width="32" height="32" alt="">
+        </span>
+        Sigilo
+      </a>
+      <nav class="pie__enlaces" aria-label="Enlaces del pie">
+        <a href="index.html#producto">Las dos apps</a>
+        <a href="index.html#funciones">Funciones</a>
+        <a href="index.html#descargar">Descargar</a>
+        <a href="https://github.com/ApostolWario/Sigilo-Releases/releases" rel="noopener">Versiones en GitHub</a>
+      </nav>
+    </div>
+    <p class="pie__legal">Manual de puesta en marcha de Sigilo v1.1.0. Los nombres de pantalla de la consola de Tailscale pueden cambiar con sus actualizaciones: si algo no coincide, busca la sección equivalente en Settings, Access Controls u OAuth clients. Úsalo únicamente en dispositivos de tu propiedad o con permiso explícito de quien los usa.</p>
+  </div>
+</footer>
+
+<script src="guion.js" defer></script>
+<script src="manual.js" defer></script>
+</body>
+</html>
