@@ -67,7 +67,7 @@
 
   /* ---------- Aparición al entrar en pantalla ---------- */
   const objetivos = document.querySelectorAll(
-    ".cabeza, .pieza, .funcion, .paso, .entrega, .medida, .preguntas, .capturas figure"
+    ".cabeza:not(.sin-sube), .pieza, .funcion, .paso, .entrega, .medida, .preguntas, .capturas figure"
   );
 
   if (!quieto && "IntersectionObserver" in window) {
@@ -90,4 +90,33 @@
 
     objetivos.forEach((el) => observador.observe(el));
   }
+
+  /* ---------- Copiar dirección ---------- */
+  document.querySelectorAll("[data-copiar]").forEach((boton) => {
+    boton.addEventListener("click", async () => {
+      const texto = boton.getAttribute("data-copiar") || "";
+      if (!texto) return;
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(texto);
+        ok = true;
+      } catch (_) {
+        const area = document.createElement("textarea");
+        area.value = texto;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+        document.body.removeChild(area);
+      }
+      const original = boton.dataset.original || boton.textContent;
+      boton.dataset.original = original;
+      boton.textContent = ok ? "Dirección copiada ✓" : "Copia la dirección manualmente";
+      window.setTimeout(() => {
+        boton.textContent = original;
+      }, 2200);
+    });
+  });
 })();

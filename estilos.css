@@ -697,6 +697,91 @@ h1, h2, h3 {
   font-size: .95rem;
 }
 
+/* ---------- Donaciones ---------- */
+#apoyar { scroll-margin-top: 76px; }
+.donacion {
+  max-width: 820px;
+  margin: 0 auto;
+  border-radius: var(--r-l);
+  background: #fff;
+  border: 1px solid var(--linea);
+  box-shadow: var(--sombra-suave);
+  padding: 34px;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 34px;
+  align-items: center;
+}
+.donacion__qr {
+  margin: 0;
+  border-radius: var(--r-m);
+  overflow: hidden;
+  border: 1px solid var(--linea);
+  background: #000;
+}
+.donacion__qr img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.donacion__info { min-width: 0; }
+.donacion__etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.donacion__chip {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--verde);
+  background: rgba(29, 92, 70, .09);
+  border: 1px solid rgba(29, 92, 70, .2);
+  border-radius: 999px;
+  padding: 4px 11px;
+}
+.donacion__info h3 {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: var(--tinta);
+}
+.donacion__info p {
+  color: var(--gris);
+  font-size: .94rem;
+  margin: 0 0 16px;
+}
+.donacion__direccion {
+  display: block;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--tinta);
+  background: var(--papel);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--r-m);
+  padding: 12px 14px;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  user-select: all;
+  margin-bottom: 14px;
+}
+.donacion__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.donacion__aviso {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  color: var(--gris-suave);
+  line-height: 1.5;
+}
+
 /* ---------- Pie ---------- */
 .pie {
   border-top: 1px solid var(--linea);
@@ -760,6 +845,8 @@ h1, h2, h3 {
   .entradilla { max-width: 48ch; }
   .seguridad__rejilla { grid-template-columns: 1fr; gap: 40px; }
   .entrega { grid-template-columns: 1fr; padding: 34px; }
+  .donacion { grid-template-columns: 1fr; padding: 26px 22px; gap: 24px; }
+  .donacion__qr { width: 100%; max-width: 240px; margin: 0 auto; }
   .pasos { grid-template-columns: 1fr; gap: 26px; }
   .funciones { grid-template-columns: 1fr; }
   .seccion { padding: 68px 0; }
