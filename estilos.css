@@ -757,15 +757,16 @@ h1, h2, h3 {
 .donacion__direccion {
   display: block;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: clamp(9.5px, 2.75vw, 13px);
   line-height: 1.5;
   color: var(--tinta);
   background: var(--papel);
   border: 1px solid var(--linea-fuerte);
   border-radius: var(--r-m);
-  padding: 12px 14px;
-  word-break: break-all;
-  overflow-wrap: anywhere;
+  padding: 12px 10px;
+  white-space: nowrap;
+  overflow-x: auto;
+  text-align: center;
   user-select: all;
   margin-bottom: 14px;
 }
