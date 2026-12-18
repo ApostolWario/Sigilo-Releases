@@ -204,7 +204,7 @@
                             <div><span class="text-emerald-400">✓</span> <span class="text-slate-100">Túnel cifrado activo (AES-256-GCM)</span></div>
                             <div><span class="text-emerald-400">✓</span> <span class="text-slate-100">Nodo Tailscale conectado (tsnet)</span></div>
                             <div class="pt-2 flex flex-wrap gap-3 text-xs">
-                                <span class="px-2.5 py-1 rounded bg-[var(--accent-bright)]/10 text-[var(--accent-bright)] border border-[var(--accent-bright)]/20">Clientes en línea: 3</span>
+                                <span id="clientes-en-linea" class="px-2.5 py-1 rounded bg-[var(--accent-bright)]/10 text-[var(--accent-bright)] border border-[var(--accent-bright)]/20">Clientes en línea: —</span>
                                 <span class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">Cifrado: OK</span>
                                 <span class="px-2.5 py-1 rounded bg-sky-500/15 text-sky-300 border border-sky-500/20">Estado: Activo</span>
                             </div>
@@ -425,6 +425,26 @@
             }
             document.body.removeChild(temp);
         }
+
+        // URL del Worker de Cloudflare (GET /status). Reemplázala tras desplegar el Worker.
+        const WORKER_URL = "https://REEMPLAZAR.tu-worker.workers.dev";
+
+        async function cargarEstadoClientes() {
+            const el = document.getElementById('clientes-en-linea');
+            if (!el || WORKER_URL.startsWith('https://REEMPLAZAR')) return;
+            try {
+                const r = await fetch(WORKER_URL + '/status');
+                if (!r.ok) return;
+                const d = await r.json();
+                if (typeof d.onlineCount === 'number') {
+                    el.textContent = 'Clientes en línea: ' + d.onlineCount;
+                }
+            } catch (e) {
+                // Sin conexión o Worker no disponible: se mantiene el texto por defecto.
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', cargarEstadoClientes);
     </script>
 </body>
 </html>
