@@ -237,7 +237,7 @@
         </section>
 
         <!-- ==================================================================
-             CARACTERÍSTICAS (BENTO GRID)
+             CARACTERÍSTICAS (CARRUSEL DE UNA CARD)
              ================================================================== -->
         <section id="caracteristicas" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
             <div class="text-center max-w-2xl mx-auto mb-14">
@@ -245,61 +245,23 @@
                 <p class="text-[var(--text-secondary)]">Todo lo necesario para monitorizar dispositivos de tu propiedad o con consentimiento, sin exponer tus datos.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                <div class="surface-card bento-card rounded-2xl p-6">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+            <div class="max-w-2xl mx-auto">
+                <div id="feature-card" class="surface-card bento-card rounded-2xl p-8 sm:p-10 text-center" style="transition: opacity 0.22s ease;">
+                    <div id="feature-icon" class="w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-5 bg-emerald-500/10 text-emerald-400">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
                     </div>
-                    <h3 class="font-semibold text-lg mb-2">Cifrado AES-256-GCM</h3>
-                    <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Todas las comunicaciones y el almacenamiento local se cifran de extremo a extremo con firmas HMAC-SHA256 anti-replay.</p>
+                    <h3 id="feature-title" class="font-semibold text-xl mb-2">Cifrado AES-256-GCM</h3>
+                    <p id="feature-desc" class="text-sm text-[var(--text-secondary)] leading-relaxed max-w-md mx-auto">Todas las comunicaciones y el almacenamiento local se cifran de extremo a extremo con firmas HMAC-SHA256 anti-replay.</p>
                 </div>
 
-                <div class="surface-card bento-card rounded-2xl p-6">
-                    <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center mb-4">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" /></svg>
-                    </div>
-                    <h3 class="font-semibold text-lg mb-2">Túnel inverso cifrado</h3>
-                    <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Conexión persistente Cliente→Servidor con latidos y canales de datos bajo demanda, sin abrir puertos en el Cliente.</p>
-                </div>
-
-                <div class="surface-card bento-card rounded-2xl p-6">
-                    <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center mb-4">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
-                    </div>
-                    <h3 class="font-semibold text-lg mb-2">Captura de notificaciones</h3>
-                    <p class="text-sm text-[var(--text-secondary)] leading-relaxed">El Cliente registra las notificaciones del dispositivo (título, texto, mensajes, metadatos) para su consulta remota, incluso offline.</p>
-                </div>
-
-                <div class="surface-card bento-card rounded-2xl p-6">
-                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-4">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-                    </div>
-                    <h3 class="font-semibold text-lg mb-2">Mapa y ubicación</h3>
-                    <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Posición del dispositivo en el mapa, consultada en pulsos (cada 10 minutos) para no agotar la batería.</p>
-                </div>
-
-                <div class="surface-card bento-card rounded-2xl p-6">
-                    <div class="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center mb-4">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a2 2 0 012-2h5v6H4V5zm7-2h5a2 2 0 012 2v4h-7V3zM4 13h7v6H6a2 2 0 01-2-2v-4zm9 0h7v4a2 2 0 01-2 2h-6v-6z" /></svg>
-                    </div>
-                    <h3 class="font-semibold text-lg mb-2">Widget de estado</h3>
-                    <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Widget del Servidor con el estado de conexión de cada cliente (en línea / sin conexión) de un vistazo.</p>
-                </div>
-
-                <div class="surface-card bento-card rounded-2xl p-6">
-                    <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center mb-4">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" /></svg>
-                    </div>
-                    <h3 class="font-semibold text-lg mb-2">Respaldo automático</h3>
-                    <p class="text-sm text-[var(--text-secondary)] leading-relaxed">El Servidor respalda su configuración y vínculos para restaurarlos tras una reinstalación.</p>
-                </div>
-
-                <div class="surface-card bento-card rounded-2xl p-6">
-                    <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mb-4">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" /><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M12 3c2.5 2.6 4 5.6 4 9s-1.5 6.4-4 9c-2.5-2.6-4-5.6-4-9s1.5-6.4 4-9z" /></svg>
-                    </div>
-                    <h3 class="font-semibold text-lg mb-2">Telemetría en vivo</h3>
-                    <p class="text-sm text-[var(--text-secondary)] leading-relaxed">El Servidor publica el número de clientes en línea a un Worker de Cloudflare, visible aquí en tiempo real.</p>
+                <div class="flex items-center justify-center gap-4 mt-7">
+                    <button id="feature-prev" aria-label="Anterior" class="w-9 h-9 rounded-full border border-[var(--border-subtle)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors flex items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+                    </button>
+                    <div id="feature-dots" class="flex items-center gap-2"></div>
+                    <button id="feature-next" aria-label="Siguiente" class="w-9 h-9 rounded-full border border-[var(--border-subtle)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors flex items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                    </button>
                 </div>
             </div>
         </section>
@@ -474,7 +436,76 @@
             }
         }
 
+        // Carrusel de características: una sola card que va rotando su contenido.
+        const FEATURES = [
+            { color: "bg-emerald-500/10 text-emerald-400", icon: '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>', title: "Cifrado AES-256-GCM", desc: "Todas las comunicaciones y el almacenamiento local se cifran de extremo a extremo con firmas HMAC-SHA256 anti-replay." },
+            { color: "bg-sky-500/10 text-sky-400", icon: '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>', title: "Túnel inverso cifrado", desc: "Conexión persistente Cliente→Servidor con latidos y canales de datos bajo demanda, sin abrir puertos en el Cliente." },
+            { color: "bg-teal-500/10 text-teal-400", icon: '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>', title: "Captura de notificaciones", desc: "El Cliente registra las notificaciones del dispositivo (título, texto, mensajes, metadatos) para su consulta remota, incluso offline." },
+            { color: "bg-amber-500/10 text-amber-400", icon: '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>', title: "Mapa y ubicación", desc: "Posición del dispositivo en el mapa, consultada en pulsos (cada 10 minutos) para no agotar la batería." },
+            { color: "bg-violet-500/10 text-violet-400", icon: '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a2 2 0 012-2h5v6H4V5zm7-2h5a2 2 0 012 2v4h-7V3zM4 13h7v6H6a2 2 0 01-2-2v-4zm9 0h7v4a2 2 0 01-2 2h-6v-6z"/></svg>', title: "Widget de estado", desc: "Widget del Servidor con el estado de conexión de cada cliente (en línea / sin conexión) de un vistazo." },
+            { color: "bg-rose-500/10 text-rose-400", icon: '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"/></svg>', title: "Respaldo automático", desc: "El Servidor respalda su configuración y vínculos para restaurarlos tras una reinstalación." },
+            { color: "bg-cyan-500/10 text-cyan-400", icon: '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M12 3c2.5 2.6 4 5.6 4 9s-1.5 6.4-4 9c-2.5-2.6-4-5.6-4-9s1.5-6.4 4-9z"/></svg>', title: "Telemetría en vivo", desc: "El Servidor publica el número de clientes en línea a un Worker de Cloudflare, visible aquí en tiempo real." }
+        ];
+
+        function iniciarCarruselCaracteristicas() {
+            const card = document.getElementById('feature-card');
+            const iconEl = document.getElementById('feature-icon');
+            const titleEl = document.getElementById('feature-title');
+            const descEl = document.getElementById('feature-desc');
+            const dotsEl = document.getElementById('feature-dots');
+            const prevBtn = document.getElementById('feature-prev');
+            const nextBtn = document.getElementById('feature-next');
+            if (!card || !dotsEl) return;
+
+            FEATURES.forEach((_, i) => {
+                const b = document.createElement('button');
+                b.setAttribute('aria-label', 'Característica ' + (i + 1));
+                b.style.cssText = 'width:8px;height:8px;border-radius:9999px;background:var(--border-strong);transition:background .25s ease,transform .25s ease;padding:0;border:none;cursor:pointer;';
+                b.addEventListener('click', () => { irA(i); reiniciarTimer(); });
+                dotsEl.appendChild(b);
+            });
+
+            let indice = 0;
+            let timer = null;
+            const INTERVALO = 4200;
+
+            function pintarDots() {
+                [...dotsEl.children].forEach((d, i) => {
+                    d.style.background = i === indice ? 'var(--accent)' : 'var(--border-strong)';
+                    d.style.transform = i === indice ? 'scale(1.4)' : 'scale(1)';
+                });
+            }
+
+            function irA(i) {
+                indice = (i + FEATURES.length) % FEATURES.length;
+                const f = FEATURES[indice];
+                card.style.opacity = '0';
+                setTimeout(() => {
+                    iconEl.className = 'w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-5 ' + f.color;
+                    iconEl.innerHTML = f.icon;
+                    titleEl.textContent = f.title;
+                    descEl.textContent = f.desc;
+                    pintarDots();
+                    card.style.opacity = '1';
+                }, 220);
+            }
+
+            function reiniciarTimer() {
+                if (timer) clearInterval(timer);
+                timer = setInterval(() => irA(indice + 1), INTERVALO);
+            }
+
+            prevBtn.addEventListener('click', () => { irA(indice - 1); reiniciarTimer(); });
+            nextBtn.addEventListener('click', () => { irA(indice + 1); reiniciarTimer(); });
+            card.addEventListener('mouseenter', () => { if (timer) clearInterval(timer); });
+            card.addEventListener('mouseleave', reiniciarTimer);
+
+            irA(0);
+            reiniciarTimer();
+        }
+
         document.addEventListener('DOMContentLoaded', cargarEstadoClientes);
+        document.addEventListener('DOMContentLoaded', iniciarCarruselCaracteristicas);
     </script>
 </body>
 </html>
