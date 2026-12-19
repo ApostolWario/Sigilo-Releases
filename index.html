@@ -426,8 +426,8 @@
             document.body.removeChild(temp);
         }
 
-        // URL del Worker de Cloudflare (GET /status). Reemplázala tras desplegar el Worker.
-        const WORKER_URL = "https://REEMPLAZAR.tu-worker.workers.dev";
+        // URL del Worker de Cloudflare (GET /status).
+        const WORKER_URL = "https://sigilo-status.suricata-family.workers.dev";
 
         async function cargarEstadoClientes() {
             const el = document.getElementById('clientes-en-linea');
