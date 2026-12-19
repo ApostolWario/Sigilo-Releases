@@ -117,10 +117,6 @@
         .terminal-5250 .term-blue { color: #4dc3ff; }
         .terminal-5250 .term-amber { color: #ffa62b; }
         .terminal-5250 .term-red { color: #ff4d4d; }
-        .ecg-wrap {
-            background: #000000;
-            border: 1px solid #1e6b34;
-        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-100">
@@ -229,10 +225,6 @@
                             <div><span class="term-dim">00:01:07</span> <span class="term-blue font-semibold">SERVER</span> <span>Servidor TCP escuchando en :45920</span></div>
                             <div><span class="term-dim">00:01:07</span> <span class="term-blue font-semibold">CRYPTO</span> <span>Túnel cifrado activo (AES-256-GCM)</span></div>
                             <div><span class="term-dim">00:01:08</span> <span class="term-amber font-semibold">TAILSCALE</span> <span>Nodo conectado (tsnet)</span></div>
-                            <div class="ecg-wrap rounded-lg px-3 py-2 flex items-center gap-3">
-                                <span class="term-blue font-semibold text-xs shrink-0">ECG</span>
-                                <canvas id="ecg-canvas" class="w-full h-10"></canvas>
-                            </div>
                             <div class="pt-2 flex flex-wrap gap-3 text-xs">
                                 <span id="clientes-en-linea" class="px-2.5 py-1 rounded bg-[#39ff64]/10 text-[#39ff64] border border-[#39ff64]/25">Clientes en línea: —</span>
                                 <span class="px-2.5 py-1 rounded bg-[#39ff64]/10 text-[#39ff64] border border-[#39ff64]/25">Cifrado: OK</span>
@@ -308,14 +300,6 @@
                     </div>
                     <h3 class="font-semibold text-lg mb-2">Diagnóstico estilo 5250</h3>
                     <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Registro del Servidor en un emulador de fósforo verde estilo AS/400 (5250), con categorías y colores por tipo de evento.</p>
-                </div>
-
-                <div class="surface-card bento-card rounded-2xl p-6">
-                    <div class="w-10 h-10 rounded-xl bg-lime-500/10 text-lime-400 flex items-center justify-center mb-4">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l2.5-7 4.5 14 2.5-7H21" /></svg>
-                    </div>
-                    <h3 class="font-semibold text-lg mb-2">Monitor de pulso (ECG)</h3>
-                    <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Onda cardíaca animada que refleja el estado de Tailscale: verde autenticado, naranja reintentando y rojo sin conexión.</p>
                 </div>
 
                 <div class="surface-card bento-card rounded-2xl p-6">
@@ -498,82 +482,7 @@
             }
         }
 
-        // Monitor ECG animado (onda P-QRS-T, barrido continuo)
-        function iniciarEcg() {
-            const canvas = document.getElementById('ecg-canvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-
-            let size;
-            function dims() {
-                const dpr = window.devicePixelRatio || 1;
-                const w = canvas.clientWidth, h = canvas.clientHeight;
-                canvas.width = Math.max(1, Math.round(w * dpr));
-                canvas.height = Math.max(1, Math.round(h * dpr));
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                return { w, h };
-            }
-            size = dims();
-            window.addEventListener('resize', () => { size = dims(); });
-
-            // Complejo ECG normalizado: [xLocal (0..1), yLocal (-1..1)]
-            const ecg = [
-                [0.00, 0.0], [0.05, 0.06], [0.10, 0.0],   // onda P
-                [0.18, -0.06], [0.24, 0.0],                // Q
-                [0.30, 0.95], [0.33, -1.0], [0.38, 0.18],  // R-S
-                [0.45, 0.0], [0.55, -0.20], [0.80, 0.0]    // T
-            ];
-
-            const periodoPx = 160;
-            const velocidad = 110;
-            const t0 = performance.now();
-
-            function muestra(f) {
-                for (let i = 0; i < ecg.length - 1; i++) {
-                    const x0 = ecg[i][0], y0 = ecg[i][1];
-                    const x1 = ecg[i + 1][0], y1 = ecg[i + 1][1];
-                    if (f >= x0 && f <= x1) {
-                        const k = (f - x0) / ((x1 - x0) || 1);
-                        return y0 + (y1 - y0) * k;
-                    }
-                }
-                return 0;
-            }
-
-            function dibujar(now) {
-                const { w, h } = size;
-                const mid = h / 2;
-                const amp = h * 0.38;
-                ctx.clearRect(0, 0, w, h);
-
-                ctx.strokeStyle = 'rgba(57,255,100,0.07)';
-                ctx.lineWidth = 1;
-                for (let gx = 0; gx < w; gx += 20) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
-                for (let gy = 0; gy < h; gy += 20) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
-
-                const offset = ((now - t0) / 1000) * velocidad;
-
-                ctx.strokeStyle = '#39ff64';
-                ctx.lineWidth = 1.6;
-                ctx.lineJoin = 'round';
-                ctx.shadowColor = 'rgba(57,255,100,0.55)';
-                ctx.shadowBlur = 6;
-                ctx.beginPath();
-                for (let x = 0; x <= w; x += 1) {
-                    const f = ((x + offset) % periodoPx) / periodoPx;
-                    const py = mid - muestra(f) * amp;
-                    if (x === 0) ctx.moveTo(x, py); else ctx.lineTo(x, py);
-                }
-                ctx.stroke();
-                ctx.shadowBlur = 0;
-
-                requestAnimationFrame(dibujar);
-            }
-            requestAnimationFrame(dibujar);
-        }
-
         document.addEventListener('DOMContentLoaded', cargarEstadoClientes);
-        document.addEventListener('DOMContentLoaded', iniciarEcg);
     </script>
 </body>
 </html>
